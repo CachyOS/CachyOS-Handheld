@@ -7,8 +7,12 @@ for Intel Energy Optimizer (LPMD) daemon
 MSI Claw (Panther Lake, 25 W): the stock Panther Lake config with
 the SoC slider held at 5 (offset 1) instead of 4 (offset 2) in the
 GPU-bound states 2 and 4, on AC and battery. In Black Myth: Wukong
-this cut package power by 6-7% at a 60 fps limit with the same frame
-rate, and left uncapped fps unchanged.
+this cut package power by 7-8% at a 60 fps limit with the same frame
+rate, and raised uncapped fps by 2.5-9.5% over lpmd off at 15 and 25 W.
+
+The 50% minimum CPU performance on AC is dropped as well (states 1
+and 2 and the GPU game profile). At a 10 W TDP it cost 4% fps, and
+at 15 W it cost 1.4%; on battery the floor is already 0.
 -->
 
 <Configuration>
@@ -220,7 +224,7 @@ rate, and left uncapped fps unchanged.
 			<GameProfileGPU>
 				<OverrideGlobalCPUSettings>1</OverrideGlobalCPUSettings>
 				<Cores>ActiveEcores, ActiveLcores</Cores>
-				<MinPerfPctAC>50</MinPerfPctAC>
+				<MinPerfPctAC>0</MinPerfPctAC>
 				<BalanceSliderAC>4</BalanceSliderAC>
 				<SliderOffsetAC>2</SliderOffsetAC>
 			</GameProfileGPU>
@@ -249,7 +253,7 @@ rate, and left uncapped fps unchanged.
 			<ExitGFXLoadHysteresis>5</ExitGFXLoadHysteresis>
 			<IRQMigrate> -1 </IRQMigrate>
 
-			<MinPerfPctAC>50</MinPerfPctAC>
+			<MinPerfPctAC>0</MinPerfPctAC>
 			<MinPerfPctDC>0</MinPerfPctDC>
 
 			<ActiveEcores>*</ActiveEcores>
@@ -289,7 +293,7 @@ rate, and left uncapped fps unchanged.
 			<ActiveEcores>*</ActiveEcores>
 			<ActiveLcores>*</ActiveLcores>
 
-			<MinPerfPctAC>50</MinPerfPctAC>
+			<MinPerfPctAC>0</MinPerfPctAC>
 			<MinPerfPctDC>0</MinPerfPctDC>
 
 			<IRQMigrate> -1 </IRQMigrate>

@@ -3,7 +3,7 @@
 set -e
 
 add_to_steam() {
-    encodedUrl="steam://addnonsteamgame/$(python3 -c "import urllib.parse;print(urllib.parse.quote(\"$1\", safe=''))")"
+    encodedUrl="steam://addnonsteamgame/$(python3 -I -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$1")"
     touch /tmp/addnonsteamgamefile
     steam "$encodedUrl"
 }
